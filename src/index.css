@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-obsidian: #090705;
+  --color-walnut-950: #100b07;
+  --color-walnut-900: #17100a;
+  --color-walnut-800: #211710;
+  --color-walnut-700: #2e2015;
+  --color-gold-300: #f3dca4;
+  --color-gold-400: #d4af6a;
+  --color-gold-500: #b8863b;
+  --color-gold-600: #8c6223;
+  --color-cream: #f6efe2;
+  --color-sand: #c8bba6;
+  --color-taupe: #93826d;
+}
+
+@layer base {
+  html {
+    background-color: #090705;
+    color: #f6efe2;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 106, 0.08), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 15% 40%, rgba(184, 134, 59, 0.045), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 85% 75%, rgba(140, 98, 35, 0.05), transparent 70%),
+      #090705;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, select {
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, .font-serif-luxury {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Safe-area helpers for notched phones & home indicators */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0906;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8c6223, #d4af6a, #8c6223);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af6a;
+}
+
+/* Subtle luxury grain texture overlay */
+.luxury-grain {
+  background-image: radial-gradient(rgba(212, 175, 106, 0.08) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+/* Champagne gold shimmer text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3dca4 0%, #d4af6a 45%, #b8863b 78%, #f3dca4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated luxury gold border glow */
+.gold-hairline {
+  border: 1px solid rgba(212, 175, 106, 0.22);
+}
+
+.gold-hairline-strong {
+  border: 1px solid rgba(212, 175, 106, 0.45);
+}
+
+/* 3D Perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Ken Burns slow cinematic zoom */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 24s ease-in-out infinite;
+}
+
+/* Gold light sweep trail */
+@keyframes goldSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-gold-sweep {
+  animation: goldSweep 4.8s ease-in-out infinite;
+}
+
+/* Subtle vertical float */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+/* Animated border sheen on category hover */
+@keyframes borderRotateGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gold-border-animated {
+  background: linear-gradient(120deg, rgba(212, 175, 106, 0.14), rgba(243, 220, 164, 0.55), rgba(140, 98, 35, 0.18), rgba(212, 175, 106, 0.45));
+  background-size: 260% 260%;
+  animation: borderRotateGlow 6s ease infinite;
+}
+
+/* Soft glass walnut surface */
+.glass-walnut {
+  background: linear-gradient(180deg, rgba(27, 19, 13, 0.78) 0%, rgba(15, 10, 7, 0.9) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Horizontal hide scrollbar for category pill rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
