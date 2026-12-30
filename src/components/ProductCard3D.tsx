@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Eye, MessageCircle, Rotate3d } from 'lucide-react';
 import { Product } from '../types';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
+import { assetUrl } from '../lib/assetUrl';
 
 interface ProductCard3DProps {
   product: Product;
@@ -106,7 +107,7 @@ export function ProductCard3D({ product, onOpenDetails, index = 0 }: ProductCard
             className="relative aspect-[4/3] overflow-hidden bg-[#0E0906] cursor-pointer"
           >
             <img
-              src={product.image}
+              src={assetUrl(product.image)}
               alt={product.name}
               loading="lazy"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

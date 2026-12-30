@@ -19,6 +19,7 @@ import {
 import { Product } from '../types';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { submitEnquiry } from '../lib/catalogApi';
+import { assetUrl } from '../lib/assetUrl';
 
 interface ProductModalProps {
   product: Product | null;
@@ -211,7 +212,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                   }}
                 >
                   <img
-                    src={currentImg}
+                    src={assetUrl(currentImg)}
                     alt={`${product.name} - ${activeFinish?.name ?? ''}`}
                     draggable={false}
                     className="w-full h-full object-cover"
@@ -265,7 +266,7 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
                           : 'border-[#D4AF6A]/20 opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <img src={img} alt={`Angle ${i + 1}`} className="w-full h-full object-cover" />
+                      <img src={assetUrl(img)} alt={`Angle ${i + 1}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { CategoryId, CategoryInfo } from '../types';
+import { assetUrl } from '../lib/assetUrl';
 
 interface CategoryShowcaseProps {
   categories: CategoryInfo[];
@@ -46,7 +47,7 @@ export function CategoryShowcase({ categories, onSelectCategory }: CategoryShowc
               <div className="relative rounded-[25px] overflow-hidden bg-[#140E09] aspect-[4/3] sm:aspect-[5/4] flex flex-col justify-end">
                 {/* Editorial Photo */}
                 <img
-                  src={cat.image}
+                  src={assetUrl(cat.image)}
                   alt={cat.name}
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"

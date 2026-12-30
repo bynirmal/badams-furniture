@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { CategoryId, CategoryInfo, Product } from '../types';
 import { formatINR } from '../config/brand';
+import { assetUrl } from '../lib/assetUrl';
 
 interface SearchModalProps {
   open: boolean;
@@ -128,7 +129,7 @@ export function SearchModal({
                       className="w-full flex items-center gap-3 sm:gap-4 p-2.5 sm:p-3 rounded-2xl hover:bg-[#211710] border border-transparent hover:border-[#D4AF6A]/25 text-left transition-all group cursor-pointer"
                     >
                       <img
-                        src={p.image}
+                        src={assetUrl(p.image)}
                         alt={p.name}
                         className="w-16 h-12 rounded-xl object-cover border border-[#D4AF6A]/18 shrink-0"
                       />

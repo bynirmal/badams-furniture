@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { assetUrl } from '../lib/assetUrl';
 
 interface GalleryItem {
   title: string;
@@ -120,7 +121,7 @@ export function GallerySection() {
             <AnimatePresence mode="wait">
               <motion.img
                 key={GALLERY_ITEMS[activeSlide].image}
-                src={GALLERY_ITEMS[activeSlide].image}
+                src={assetUrl(GALLERY_ITEMS[activeSlide].image)}
                 alt={GALLERY_ITEMS[activeSlide].title}
                 initial={{ opacity: 0, scale: 1.05 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -171,7 +172,7 @@ export function GallerySection() {
               }`}
             >
               <img
-                src={item.image}
+                src={assetUrl(item.image)}
                 alt={item.title}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -219,7 +220,7 @@ export function GallerySection() {
               className="max-w-5xl w-full"
             >
               <img
-                src={GALLERY_ITEMS[lightboxIdx].image}
+                src={assetUrl(GALLERY_ITEMS[lightboxIdx].image)}
                 alt={GALLERY_ITEMS[lightboxIdx].title}
                 className="w-full max-h-[75dvh] object-contain rounded-2xl border border-[#D4AF6A]/25"
               />

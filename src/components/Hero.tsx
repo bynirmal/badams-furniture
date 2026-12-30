@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDownRight, Compass, MapPin, Sparkles } from 'lucide-react';
 import { GoldParticles } from './GoldParticles';
 import { BRAND } from '../config/brand';
+import { assetUrl } from '../lib/assetUrl';
 
 interface HeroProps {
   totalProducts: number;
@@ -52,7 +53,7 @@ export function Hero({ totalProducts, totalCategories, onExplore }: HeroProps) {
           }}
         >
           <img
-            src="/images/hero-living.jpg"
+            src={assetUrl('/images/hero-living.jpg')}
             alt="BADAM'S luxury dark walnut living room showroom interior"
             className="w-full h-full object-cover object-center animate-ken-burns opacity-90"
           />

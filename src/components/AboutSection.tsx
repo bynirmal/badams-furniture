@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Award, Compass, ShieldCheck, Sparkles } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import { assetUrl } from '../lib/assetUrl';
 
 const PILLARS = [
   {
@@ -39,7 +40,7 @@ export function AboutSection() {
             <div className="relative rounded-3xl p-[1px] gold-border-animated shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
               <div className="relative rounded-[23px] overflow-hidden bg-[#140E09] aspect-[4/3]">
                 <img
-                  src="/images/about-showroom.jpg"
+                  src={assetUrl('/images/about-showroom.jpg')}
                   alt="BADAM'S flagship luxury furniture showroom in Vizianagaram"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
                 />
