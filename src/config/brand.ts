@@ -6,9 +6,8 @@ export const BRAND = {
   state: 'Andhra Pradesh',
   country: 'India',
   address: "BADAM'S Flagship Showroom, Main Road, Vizianagaram, Andhra Pradesh 535002, India",
-  phoneDisplay: '+91 98765 43210',
-  /** Replace with BADAM'S official WhatsApp number (digits only with country code). */
-  whatsappNumber: '919876543210',
+  phoneDisplay: '+91 70953 53888',
+  whatsappNumber: '917095353888',
   email: 'concierge@badamsfurniture.in',
   hours: [
     { day: 'Mon – Sat', time: '10:00 AM – 9:00 PM' },
